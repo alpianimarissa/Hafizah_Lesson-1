@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Detektif Ikatan Angka - Sesi 1 Hafizah</title>
+    <!-- Tailwind CSS for modern responsive pastel styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for friendly rounded typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fef9c3 0%, #dbeafe 100%);
+        }
+        .step-transition {
+            transition: all 0.5s ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-element {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .pop-effect {
+            animation: pop 0.4s ease-out;
+        }
+        @keyframes frogJump {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-25px) scaleY(1.2) scaleX(0.9); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+        .frog-jumping {
+            animation: frogJump 0.4s ease-out;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-3 md:p-6 selection:bg-blue-200">
+
+    <!-- HEADER & PROGRESS BAR -->
+    <header class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl p-3 md:p-5 shadow-xl border-4 border-blue-300 flex flex-col gap-3 mb-4">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl md:text-4xl floating-element">🔍</span>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold text-blue-600 tracking-wide">Misi Detektif Angka</h1>
+                    <p class="text-xs md:text-sm text-gray-500 font-medium">Sesi 1: Komposisi Desimal & Katak Lompat (Maksimal 30)</p>
+                </div>
+            </div>
+            <div class="bg-amber-100 text-amber-700 font-bold px-3 py-1.5 rounded-2xl border-2 border-amber-300 flex items-center gap-1.5 text-xs md:text-sm">
+                <span>⭐ Agen: </span><span class="text-blue-600 font-extrabold">Hafizah</span>
+            </div>
+        </div>
+
+        <!-- Horizontal Steps Navigation -->
+        <div class="grid grid-cols-5 gap-1 pt-2 border-t border-gray-100">
+            <button onclick="changeStep(1)" id="nav-btn-1" class="flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-blue-100 text-blue-700 font-bold text-xs">
+                <span class="text-lg">🐱</span>
+                <span class="hidden md:inline">1. Tebak Kilat</span>
+            </button>
+            <button onclick="changeStep(2)" id="nav-btn-2" class="flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-gray-50 text-gray-400 font-bold text-xs">
+                <span class="text-lg">🏠</span>
+                <span class="hidden md:inline">2. Rumah Angka</span>
+            </button>
+            <button onclick="changeStep(3)" id="nav-btn-3" class="flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-gray-50 text-gray-400 font-bold text-xs">
+                <span class="text-lg">🐸</span>
+                <span class="hidden md:inline">3. Katak Lompat</span>
+            </button>
+            <button onclick="changeStep(4)" id="nav-btn-4" class="flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-gray-50 text-gray-400 font-bold text-xs">
+                <span class="text-lg">📝</span>
+                <span class="hidden md:inline">4. Mega Kuis 30</span>
+            </button>
+            <button onclick="changeStep(5)" id="nav-btn-5" class="flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-gray-50 text-gray-400 font-bold text-xs">
+                <span class="text-lg">🏆</span>
+                <span class="hidden md:inline">5. Lencana</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE CONTAINER -->
+    <main class="w-full max-w-4xl bg-white/95 backdrop-blur-sm rounded-3xl p-4 md:p-6 shadow-2xl border-4 border-blue-400/50 flex-grow flex flex-col justify-between min-h-[500px]">
+
+        <!-- STEP 1: TEBAK KILAT (ICE BREAKING) -->
+        <section id="step-1" class="step-transition flex flex-col items-center text-center gap-4">
+            <h2 class="text-xl md:text-2xl font-bold text-indigo-600">🎯 Misi 1: Tebak Kilat Hewan Lucu</h2>
+            <p class="text-gray-600 max-w-md font-medium text-sm">Ayo hitung cepat hewan menggemaskan di bawah ini, lalu pilih jawabanmu dengan tepat!</p>
+
+            <!-- Dynamic Random Selector -->
+            <div class="flex justify-center w-full">
+                <button onclick="generateRandomTebakKilat()" class="px-5 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-extrabold rounded-xl shadow-md hover:from-indigo-600 hover:to-purple-700 active:scale-95 transition flex items-center gap-1.5 text-sm">
+                    <span>🎲</span> Ganti Hewan Baru!
+                </button>
+            </div>
+
+            <div id="tebak-kilat-container" class="flex flex-col md:flex-row gap-4 items-center justify-around w-full bg-slate-50 p-4 rounded-2xl border border-dashed border-gray-300">
+                <!-- Will be dynamically populated -->
+            </div>
+
+            <div class="flex flex-col gap-2 w-full max-w-sm mt-2">
+                <p class="text-gray-700 font-bold text-sm">Total semua hewan di atas ada berapa?</p>
+                <div id="tebak-kilat-options" class="grid grid-cols-2 gap-3">
+                    <!-- Will be dynamically populated -->
+                </div>
+                <div id="icebreaker-feedback" class="h-8 font-bold text-base mt-1"></div>
+            </div>
+        </section>
+
+        <!-- STEP 2: RUMAH ANGKA (INTERAKTIF DENGAN TARGET TANPA BATAS) -->
+        <section id="step-2" class="step-transition hidden flex flex-col items-center gap-4">
+            <div class="text-center">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-600">🏠 Misi 2: Membongkar Rumah Angka</h2>
+                <p class="text-gray-600 max-w-md mx-auto font-medium text-xs mt-0.5">Ayo bantu sedotan-sedotan ini masuk ke kamarnya yang tepat!</p>
+            </div>
+
+            <!-- Dynamic Random Selector -->
+            <div class="flex justify-center w-full">
+                <button onclick="generateRandomTarget()" class="px-5 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold rounded-xl shadow-md hover:from-emerald-600 hover:to-teal-700 active:scale-95 transition flex items-center gap-1.5 text-sm">
+                    <span>🎲</span> Buat Angka Acak Baru!
+                </button>
+            </div>
+
+            <div class="text-center font-black text-xl text-slate-700">
+                Misi: Buatlah Angka <span id="target-number" class="text-indigo-600 text-3xl bg-indigo-50 px-3 py-1 rounded-xl border border-indigo-200">13</span>
+            </div>
+
+            <!-- Virtual Straw Workspace -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mt-1">
+                <!-- Kamar Puluhan (Bundles) -->
+                <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-300 relative flex flex-col items-center min-h-[140px] shadow-sm">
+                    <span class="absolute top-1.5 right-3 text-[10px] font-black text-amber-600 tracking-wider">KIRI</span>
+                    <h3 class="text-sm font-black text-amber-700 mb-2 flex items-center gap-1.5">
+                        📦 Kamar Puluhan <span class="bg-amber-200 text-amber-800 text-[10px] px-1.5 py-0.5 rounded-full">(Ikat Isi 10)</span>
+                    </h3>
+                    
+                    <div id="puluhan-container" class="flex flex-wrap gap-2 items-center justify-center flex-grow w-full"></div>
+                </div>
+
+                <!-- Kamar Satuan (Singles) -->
+                <div class="bg-indigo-50 rounded-2xl p-4 border-2 border-indigo-300 relative flex flex-col items-center min-h-[140px] shadow-sm">
+                    <span class="absolute top-1.5 right-3 text-[10px] font-black text-indigo-600 tracking-wider">KANAN</span>
+                    <h3 class="text-sm font-black text-indigo-700 mb-2 flex items-center gap-1.5">
+                        🥢 Kamar Satuan <span class="bg-indigo-200 text-indigo-800 text-[10px] px-1.5 py-0.5 rounded-full">(Lepas)</span>
+                    </h3>
+                    
+                    <div id="satuan-container" class="flex flex-wrap gap-1.5 items-center justify-center flex-grow w-full"></div>
+                </div>
+            </div>
+
+            <!-- Interactive Controller Buttons -->
+            <div class="flex flex-wrap gap-3 justify-center w-full">
+                <div class="flex flex-col gap-1.5 p-2 bg-amber-100 rounded-xl border border-amber-200">
+                    <span class="text-[10px] font-bold text-amber-800 text-center">Kontrol Kamar Puluhan</span>
+                    <div class="flex gap-1.5">
+                        <button onclick="adjustStraws('puluhan', -1)" class="w-10 h-10 bg-white border border-amber-400 hover:bg-amber-50 font-black text-lg text-amber-700 rounded-lg transition active:scale-90 shadow-sm">-</button>
+                        <button onclick="adjustStraws('puluhan', 1)" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-lg transition active:scale-90 shadow">+1 Ikat (10)</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5 p-2 bg-indigo-100 rounded-xl border border-indigo-200">
+                    <span class="text-[10px] font-bold text-indigo-800 text-center">Kontrol Kamar Satuan</span>
+                    <div class="flex gap-1.5">
+                        <button onclick="adjustStraws('satuan', -1)" class="w-10 h-10 bg-white border border-indigo-400 hover:bg-indigo-50 font-black text-lg text-indigo-700 rounded-lg transition active:scale-90 shadow-sm">-</button>
+                        <button onclick="adjustStraws('satuan', 1)" class="px-3 py-1.5 bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-lg transition active:scale-90 shadow">+1 Satuan (1)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virtual Display Calculation -->
+            <div class="bg-gray-100/80 px-4 py-2 rounded-xl border border-gray-300 font-extrabold text-base text-gray-700 tracking-wide">
+                Sekarang di Kamar: <span id="current-puluhan-val" class="text-amber-600">0</span> + <span id="current-satuan-val" class="text-indigo-600">0</span> = <span id="current-total-val" class="text-emerald-600 text-lg underline">0</span>
+            </div>
+
+            <div id="straw-success-banner" class="hidden text-center pop-effect bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-6 py-3 rounded-2xl font-bold flex flex-col items-center gap-2 w-full max-w-md shadow">
+                <span class="text-sm">🎉 Luar Biasa! Hafizah berhasil membuat angka <span id="success-target-num" class="text-indigo-600 underline">13</span>!</span>
+                <button onclick="generateRandomTarget()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm transition text-xs">
+                    Tantangan Selanjutnya! 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3: LOMPAT KATAK CANTIK (PENJUMLAHAN & PENGURANGAN) -->
+        <section id="step-3" class="step-transition hidden flex flex-col items-center gap-4 w-full">
+            <div class="text-center">
+                <h2 class="text-xl md:text-2xl font-bold text-emerald-600">🐸 Misi 3: Lompatan Katak Cantik</h2>
+                <p class="text-gray-600 font-medium text-xs mt-0.5 max-w-md">
+                    Ingat rahasia detektif: <strong class="text-blue-600">Penjumlahan (+) = MAJU ➡️</strong> dan <strong class="text-red-500">Pengurangan (-) = MUNDUR ⬅️</strong>!
+                </p>
+            </div>
+
+            <!-- Math Question blackboard style -->
+            <div class="bg-slate-800 text-white rounded-2xl p-4 shadow-lg w-full max-w-md border-4 border-emerald-400 relative overflow-hidden">
+                <div class="absolute top-1 right-2 text-[8px] text-emerald-400/70 font-mono">PAPAN TANTANGAN KATAK</div>
+                <div class="flex flex-col items-center justify-center gap-1.5 mt-1">
+                    <span id="frog-mission-desc" class="text-emerald-300 font-bold text-xs tracking-wide uppercase">Lompatlah Maju!</span>
+                    <div class="flex items-center gap-3 text-2xl md:text-3xl font-extrabold tracking-widest text-yellow-300 font-mono">
+                        <span id="frog-val-start">12</span>
+                        <span id="frog-operator" class="text-emerald-400">+</span>
+                        <span id="frog-val-jump">5</span>
+                        <span>=</span>
+                        <span class="bg-slate-700 px-3 py-0.5 rounded-lg text-white border border-slate-600 text-center min-w-[50px]" id="frog-answer-box">?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Number Line Track with Scroll -->
+            <div class="w-full bg-emerald-50/50 p-3 rounded-2xl border border-emerald-200 shadow-inner flex flex-col gap-1.5">
+                <div class="text-center text-[10px] font-bold text-emerald-700 uppercase tracking-wider flex justify-between px-1">
+                    <span>⬅️ Mundur (Kurang)</span>
+                    <span class="bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">Garis Bilangan 0 - 20</span>
+                    <span>Maju (Tambah) ➡️</span>
+                </div>
+
+                <div class="overflow-x-auto w-full py-4 px-2 custom-scroll" id="number-line-scroll-container">
+                    <div class="flex items-end justify-between min-w-[780px] relative h-24 border-b-2 border-dashed border-emerald-400 pb-1">
+                        <div id="number-line-track" class="w-full flex justify-between"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinetic Action Controllers -->
+            <div class="flex flex-col items-center gap-2 w-full">
+                <div id="frog-step-guide" class="text-slate-700 font-extrabold text-sm bg-white px-4 py-1.5 rounded-full border border-slate-200 shadow-sm">
+                    Katak sekarang ada di angka <span id="current-frog-pos" class="text-blue-600">0</span>
+                </div>
+                
+                <div class="flex gap-3 items-center">
+                    <button id="btn-frog-backward" onclick="triggerFrogJumpManual(-1)" class="px-4 py-2.5 bg-red-100 hover:bg-red-200 border border-red-300 rounded-xl text-red-700 font-extrabold text-xs flex items-center gap-1.5 active:scale-95 transition disabled:opacity-40">
+                        ⬅️ Mundur (1 Langkah)
+                    </button>
+                    <button id="btn-frog-forward" onclick="triggerFrogJumpManual(1)" class="px-4 py-2.5 bg-blue-100 hover:bg-blue-200 border border-blue-300 rounded-xl text-blue-700 font-extrabold text-xs flex items-center gap-1.5 active:scale-95 transition disabled:opacity-40">
+                        Maju (1 Langkah) ➡️
+                    </button>
+                </div>
+
+                <div class="text-[10px] text-slate-400 font-semibold italic text-center">
+                    Bantu katak melompat sebanyak <span id="needed-jumps-count" class="font-bold text-indigo-600">5</span> kali sesuai instruksi papan tantangan!
+                </div>
+            </div>
+
+            <!-- Verification Feedback Banner -->
+            <div id="frog-success-banner" class="hidden text-center pop-effect bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-5 py-3 rounded-2xl font-bold flex flex-col items-center gap-2 w-full max-w-md shadow">
+                <span class="text-sm">🎉 Hebat Hafizah! Katak mendarat tepat sasaran di angka <span id="frog-success-val" class="text-indigo-600 text-lg underline font-black">15</span>!</span>
+                <button onclick="generateFrogMission()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm transition text-xs font-bold">
+                    Kasih Soal Lompat Lainnya! 🎲
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 4: MEGA KUIS 30 SOAL INTERAKTIF -->
+        <section id="step-4" class="step-transition hidden flex flex-col items-center gap-4 w-full">
+            <div class="text-center">
+                <h2 class="text-xl md:text-2xl font-bold text-indigo-600">📝 Misi 4: Mega Kuis Detektif (30 Soal)</h2>
+                <p class="text-gray-600 font-medium text-xs">Pilihlah jawaban yang paling tepat. Dapatkan lencana detektif emas jika berhasil!</p>
+            </div>
+
+            <!-- Quiz Grid Navigation Map (30 Questions) -->
+            <div class="w-full bg-slate-50 border border-slate-200 p-3 rounded-2xl shadow-inner">
+                <div class="text-[10px] font-bold text-gray-500 uppercase mb-2 text-center tracking-wider">Peta Kemajuan Detektif (Klik nomor untuk berpindah)</div>
+                <div class="grid grid-cols-10 gap-1 md:gap-1.5 justify-center max-w-xl mx-auto" id="quiz-grid-navigator">
+                    <!-- Javascript will generate 30 buttons here -->
+                </div>
+            </div>
+
+            <!-- Active Question Layout with dynamic visualizers -->
+            <div class="bg-white border-2 border-indigo-100 rounded-3xl p-4 w-full max-w-xl flex flex-col items-center gap-4 shadow">
+                <div class="flex justify-between items-center w-full px-2 border-b border-gray-100 pb-2">
+                    <span class="text-xs font-black text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Soal <span id="current-quiz-num">1</span> dari 30</span>
+                    <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Benar: <span id="quiz-correct-count">0</span>/30</span>
+                </div>
+
+                <div id="quiz-question-text" class="text-center font-extrabold text-sm md:text-base text-slate-700 px-2">
+                    Memuat pertanyaan...
+                </div>
+
+                <!-- Dynamic Visual Display Area based on Question Type -->
+                <div class="w-full bg-slate-50 rounded-2xl p-3 border border-indigo-100 flex items-center justify-center min-h-[110px]" id="quiz-dynamic-visualizer">
+                    <!-- Dynamic rendering of Straw SVGs or Frog Number Lines -->
+                </div>
+
+                <!-- Multiple Choice Answers Grid -->
+                <div class="grid grid-cols-2 gap-3 w-full">
+                    <button id="quiz-choice-0" onclick="selectQuizOption(0)" class="py-3 px-2 bg-white hover:bg-indigo-50 border-2 border-gray-200 hover:border-indigo-400 font-bold text-sm rounded-xl transition shadow-sm active:scale-95 text-slate-800 text-left flex items-center gap-2">
+                        <span class="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-black text-xs">A</span>
+                        <span id="quiz-text-0">Jawaban A</span>
+                    </button>
+                    <button id="quiz-choice-1" onclick="selectQuizOption(1)" class="py-3 px-2 bg-white hover:bg-indigo-50 border-2 border-gray-200 hover:border-indigo-400 font-bold text-sm rounded-xl transition shadow-sm active:scale-95 text-slate-800 text-left flex items-center gap-2">
+                        <span class="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-black text-xs">B</span>
+                        <span id="quiz-text-1">Jawaban B</span>
+                    </button>
+                    <button id="quiz-choice-2" onclick="selectQuizOption(2)" class="py-3 px-2 bg-white hover:bg-indigo-50 border-2 border-gray-200 hover:border-indigo-400 font-bold text-sm rounded-xl transition shadow-sm active:scale-95 text-slate-800 text-left flex items-center gap-2">
+                        <span class="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-black text-xs">C</span>
+                        <span id="quiz-text-2">Jawaban C</span>
+                    </button>
+                    <button id="quiz-choice-3" onclick="selectQuizOption(3)" class="py-3 px-2 bg-white hover:bg-indigo-50 border-2 border-gray-200 hover:border-indigo-400 font-bold text-sm rounded-xl transition shadow-sm active:scale-95 text-slate-800 text-left flex items-center gap-2">
+                        <span class="w-6 h-6 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-black text-xs">D</span>
+                        <span id="quiz-text-3">Jawaban D</span>
+                    </button>
+                </div>
+
+                <!-- Instant Response Feedback Box -->
+                <div id="quiz-instant-feedback" class="h-6 font-bold text-sm text-center"></div>
+            </div>
+
+            <!-- Quiz Finish Summary Box -->
+            <div id="quiz-finish-summary" class="hidden w-full max-w-xl bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-4 text-center flex flex-col items-center gap-3">
+                <span class="text-3xl">🎉</span>
+                <h4 class="font-extrabold text-indigo-900 text-base">Hafizah Menyelesaikan Seluruh Tantangan!</h4>
+                <p class="text-xs text-slate-600">Kamu telah menuntaskan total 30 soal detektif dengan total jawaban benar: <span id="final-correct-score" class="font-black text-indigo-600">0</span></p>
+                <button onclick="changeStep(5)" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow font-extrabold text-xs transition active:scale-95">
+                    Lanjut Ambil Lencana Penghargaan! 🏆
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 5: REFLEKSI & PEMBERIAN LENCANA -->
+        <section id="step-5" class="step-transition hidden flex flex-col items-center gap-4 text-center">
+            <h2 class="text-xl md:text-2xl font-bold text-violet-600">🏆 Misi 5: Penghargaan Detektif Hebat</h2>
+            <p class="text-gray-600 max-w-md font-medium text-xs">Selamat! Hafizah telah menyelesaikan seluruh sesi belajar dengan luar biasa fokus hari ini!</p>
+
+            <!-- Interactive Refleksi Question Box -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 max-w-md w-full">
+                <h3 class="font-bold text-indigo-900 text-sm mb-1.5 flex items-center justify-center gap-1">💡 Pertanyaan Detektif Akhir</h3>
+                <p class="text-gray-700 text-xs mb-3">"Jika Detektif Hafizah menemukan angka <span class="text-indigo-600 font-black text-base">25</span>, ada berapa ikat Puluhan dan berapa Satuan lepasan?"</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="revealRefleksi(false)" class="p-2.5 bg-white border border-red-200 hover:bg-red-50 text-slate-800 text-[10px] font-extrabold rounded-lg transition text-center flex items-center justify-center">5 Puluhan & 2 Satuan</button>
+                    <button onclick="revealRefleksi(true)" class="p-2.5 bg-white border border-emerald-300 hover:bg-emerald-50 text-slate-800 text-[10px] font-extrabold rounded-lg transition text-center flex items-center justify-center">2 Puluhan & 5 Satuan</button>
+                </div>
+                <div id="refleksi-feedback" class="h-6 mt-2 font-bold text-xs"></div>
+            </div>
+
+            <!-- Detective Badge Trophy -->
+            <div class="bg-gradient-to-tr from-yellow-100 via-amber-50 to-orange-100 p-6 rounded-full border-4 border-yellow-400 shadow-lg floating-element w-36 h-36 flex flex-col items-center justify-center relative mt-2">
+                <span class="text-4xl mb-1">🏅</span>
+                <span class="text-[9px] font-black text-amber-800 uppercase tracking-wider">Level 1</span>
+                <span class="text-xs font-black text-amber-900 text-center">Detektif Angka</span>
+                <div class="absolute -bottom-1.5 bg-red-500 text-white font-extrabold text-[9px] px-2.5 py-0.5 rounded-full shadow-md">Lulus Sesi 1!</div>
+            </div>
+
+            <!-- Progress Board -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 w-full max-w-md shadow-sm">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Papan Progress Belajar Hafizah</span>
+                <div class="flex flex-col gap-1.5 mt-2 text-left">
+                    <div class="flex items-center justify-between p-2 bg-emerald-100 text-emerald-800 rounded-lg font-bold text-xs">
+                        <span>✨ Sesi 1: Detektif Ikatan & Katak Lompat (Maks 30)</span>
+                        <span class="bg-emerald-500 text-white px-1.5 py-0.5 rounded text-[8px]">BERHASIL</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-100 text-gray-400 rounded-lg font-bold text-xs">
+                        <span>🔒 Sesi 2: Pemburu Angka 50-an</span>
+                        <span class="bg-gray-400 text-white px-1.5 py-0.5 rounded text-[8px]">TERKUNCI</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-gray-100 text-gray-400 rounded-lg font-bold text-xs">
+                        <span>🔒 Sesi 3: Sang Raja Angka 99</span>
+                        <span class="bg-gray-400 text-white px-1.5 py-0.5 rounded text-[8px]">TERKUNCI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print Badge Button -->
+            <button onclick="window.print()" class="px-5 py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-extrabold rounded-xl shadow text-xs transition active:scale-95">
+                Cetak Bukti Lencana 🖨️
+            </button>
+        </section>
+
+        <!-- FOOTER NAVIGATOR CONTROLS -->
+        <footer class="flex justify-between items-center mt-6 pt-4 border-t border-gray-100 w-full">
+            <button id="prev-btn" onclick="navigateStep(-1)" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs rounded-xl transition disabled:opacity-50" disabled>
+                ⬅️ Kembali
+            </button>
+            <button id="next-btn" onclick="navigateStep(1)" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl transition shadow hover:shadow-indigo-200">
+                Lanjut ➡️
+            </button>
+        </footer>
+    </main>
+
+    <!-- App State and Interactive Logic -->
+    <script>
+        const state = {
+            currentStep: 1,
+            score: 0,
+            strawLevel: 13,
+            currentPuluhan: 0,
+            currentSatuan: 0,
+            audioCtx: null,
+            // Tebak Kilat State
+            tebakKilatCats: 7,
+            tebakKilatDogs: 5,
+            tebakKilatTotal: 12,
+            // Frog Game State
+            frogStartVal: 10,
+            frogJumpCount: 4,
+            frogIsAddition: true, 
+            frogCurrentPos: 10,
+            frogTargetPos: 14,
+            frogUserJumpsMade: 0,
+            // Mega Quiz State
+            currentQuizIndex: 0,
+            quizCorrectCount: 0,
+            quizStates: Array(30).fill(null), // null: uncompleted, true: correct, false: incorrect
+            quizAnswers: Array(30).fill(null) // stores selected index
+        };
+
+        // SYNTH SOUND EFFECTS ENGINE (Web Audio API)
+        function initAudio() {
+            if (!state.audioCtx) {
+                state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (!state.audioCtx) return;
+
+            const osc = state.audioCtx.createOscillator();
+            const gainNode = state.audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(state.audioCtx.destination);
+
+            const now = state.audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(1200, now + 0.12);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'jump') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(850, now + 0.2);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'success') {
+                const freqs = [523.25, 659.25, 783.99, 1046.50]; 
+                freqs.forEach((freq, i) => {
+                    const localOsc = state.audioCtx.createOscillator();
+                    const localGain = state.audioCtx.createGain();
+                    localOsc.connect(localGain);
+                    localGain.connect(state.audioCtx.destination);
+                    localOsc.type = 'sine';
+                    localOsc.frequency.setValueAtTime(freq, now + (i * 0.08));
+                    localGain.gain.setValueAtTime(0.12, now + (i * 0.08));
+                    localGain.gain.exponentialRampToValueAtTime(0.01, now + (i * 0.08) + 0.25);
+                    localOsc.start(now + (i * 0.08));
+                    localOsc.stop(now + (i * 0.08) + 0.3);
+                });
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.linearRampToValueAtTime(140, now + 0.35);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            }
+        }
+
+        // SVG Vector Art Generators
+        function getStrawSingleSVG() {
+            return `
+                <svg class="w-5 h-20 hover:scale-110 transition cursor-pointer" viewBox="0 0 24 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="2" width="16" height="96" rx="8" fill="#a7f3d0" stroke="#047857" stroke-width="3"/>
+                    <line x1="4" y1="20" x2="20" y2="20" stroke="#047857" stroke-width="2"/>
+                    <line x1="4" y1="28" x2="20" y2="28" stroke="#047857" stroke-width="2"/>
+                    <line x1="4" y1="36" x2="20" y2="36" stroke="#047857" stroke-width="2"/>
+                    <line x1="4" y1="80" x2="20" y2="80" stroke="#047857" stroke-width="2"/>
+                </svg>
+            `;
+        }
+
+        function getStrawBundleSVG() {
+            return `
+                <svg class="w-12 h-20 hover:scale-105 transition cursor-pointer" viewBox="0 0 60 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="4" width="14" height="92" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                    <rect x="15" y="2" width="14" height="96" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                    <rect x="25" y="4" width="14" height="92" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                    <rect x="35" y="6" width="14" height="88" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                    <rect x="20" y="5" width="14" height="90" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                    <rect x="2" y="40" width="56" height="16" rx="4" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                    <text x="14" y="52" fill="#ffffff" font-size="10" font-weight="black" font-family="sans-serif">10</text>
+                </svg>
+            `;
+        }
+
+        function getFrogSVG() {
+            return `
+                <div id="frog-avatar" class="w-10 h-10 transition-all duration-300 transform select-none relative z-10">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow">
+                        <ellipse cx="25" cy="80" rx="15" ry="8" fill="#4ade80" stroke="#166534" stroke-width="3"/>
+                        <ellipse cx="75" cy="80" rx="15" ry="8" fill="#4ade80" stroke="#166534" stroke-width="3"/>
+                        <ellipse cx="50" cy="55" rx="35" ry="28" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                        <path d="M 40 22 L 50 10 L 60 22 Z" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+                        <circle cx="50" cy="18" r="4" fill="#f43f5e"/>
+                        <circle cx="33" cy="28" r="12" fill="#fff" stroke="#15803d" stroke-width="3"/>
+                        <circle cx="33" cy="28" r="5" fill="#000"/>
+                        <circle cx="67" cy="28" r="12" fill="#fff" stroke="#15803d" stroke-width="3"/>
+                        <circle cx="67" cy="28" r="5" fill="#000"/>
+                        <circle cx="28" cy="56" r="6" fill="#f472b6" opacity="0.8"/>
+                        <circle cx="72" cy="56" r="6" fill="#f472b6" opacity="0.8"/>
+                        <path d="M 38 56 Q 50 72 62 56" stroke="#15803d" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+            `;
+        }
+
+        // STEP NAVIGATION
+        function changeStep(stepNum) {
+            playSound('click');
+            document.getElementById(`step-${state.currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${stepNum}`).classList.remove('hidden');
+
+            document.getElementById(`nav-btn-${state.currentStep}`).className = "flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-gray-50 text-gray-400 font-bold text-xs";
+            document.getElementById(`nav-btn-${stepNum}`).className = "flex flex-col items-center p-1.5 rounded-xl transition duration-300 bg-blue-100 text-blue-700 font-bold text-xs";
+
+            state.currentStep = stepNum;
+            document.getElementById('prev-btn').disabled = (stepNum === 1);
+            
+            const nextBtn = document.getElementById('next-btn');
+            if (stepNum === 5) {
+                nextBtn.innerHTML = "Selesai 🏁";
+                nextBtn.className = "px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs rounded-xl transition shadow";
+            } else {
+                nextBtn.innerHTML = "Lanjut ➡️";
+                nextBtn.className = "px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl transition shadow";
+            }
+
+            if (stepNum === 2) {
+                renderStraws();
+            } else if (stepNum === 3) {
+                initFrogGame();
+            } else if (stepNum === 4) {
+                initMegaQuiz();
+            }
+        }
+
+        function navigateStep(direction) {
+            const nextStep = state.currentStep + direction;
+            if (nextStep >= 1 && nextStep <= 5) {
+                changeStep(nextStep);
+            } else if (nextStep > 5) {
+                playSound('success');
+                alertBox("Hebat Hafizah! Kamu sudah menyelesaikan seluruh misi hari ini. Silakan hubungi Gurumu untuk sesi berikutnya!");
+            }
+        }
+
+        function alertBox(message) {
+            const el = document.createElement('div');
+            el.className = "fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 pop-effect";
+            el.innerHTML = `
+                <div class="bg-white rounded-3xl p-5 border-4 border-indigo-400 max-w-sm w-full text-center flex flex-col items-center gap-3 shadow-2xl">
+                    <span class="text-4xl">🕵️‍♂️✨</span>
+                    <h4 class="text-lg font-bold text-indigo-900">Pesan Detektif</h4>
+                    <p class="text-gray-600 text-xs font-medium">${message}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl shadow transition text-xs">Siap, Paham!</button>
+                </div>
+            `;
+            document.body.appendChild(el);
+        }
+
+        function generateRandomTebakKilat(silent = false) {
+            if (!silent) playSound('click');
+            
+            // Randomly select animal counts (3 to 8 for cats, 3 to 8 for dogs)
+            const catsCount = Math.floor(Math.random() * 6) + 3;
+            const dogsCount = Math.floor(Math.random() * 6) + 3;
+            const total = catsCount + dogsCount;
+
+            state.tebakKilatCats = catsCount;
+            state.tebakKilatDogs = dogsCount;
+            state.tebakKilatTotal = total;
+
+            // Clear any active feedback
+            document.getElementById('icebreaker-feedback').innerHTML = '';
+
+            const container = document.getElementById('tebak-kilat-container');
+            
+            let catsHTML = '';
+            for (let i = 0; i < catsCount; i++) {
+                const delay = (i * 0.1).toFixed(1);
+                catsHTML += `<div class="text-2xl p-1 floating-element bg-white rounded shadow-sm" style="animation-delay: ${delay}s">🐱</div>`;
+            }
+
+            let dogsHTML = '';
+            for (let i = 0; i < dogsCount; i++) {
+                const delay = (i * 0.1).toFixed(1);
+                dogsHTML += `<div class="text-2xl p-1 floating-element bg-white rounded shadow-sm" style="animation-delay: ${delay}s">🐶</div>`;
+            }
+
+            container.innerHTML = `
+                <!-- Group 1: Cats -->
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-xs font-bold text-amber-600">Grup Kucing Oranye 🐱</span>
+                    <div class="grid grid-cols-4 gap-1.5 p-2 bg-amber-50 rounded-xl border border-amber-200">
+                        ${catsHTML}
+                    </div>
+                </div>
+
+                <div class="text-3xl text-gray-300 font-bold">+</div>
+
+                <!-- Group 2: Dogs -->
+                <div class="flex flex-col items-center gap-1">
+                    <span class="text-xs font-bold text-sky-600">Grup Anjing Cokelat 🐶</span>
+                    <div class="grid grid-cols-4 gap-1.5 p-2 bg-sky-50 rounded-xl border border-sky-200">
+                        ${dogsHTML}
+                    </div>
+                </div>
+            `;
+
+            // Calculate options
+            let incorrect = total + (Math.random() > 0.5 ? 1 : -1);
+            if (incorrect <= 0) incorrect = total + 2;
+
+            const options = [total, incorrect];
+            if (Math.random() > 0.5) options.reverse();
+
+            const optionsContainer = document.getElementById('tebak-kilat-options');
+            optionsContainer.innerHTML = `
+                <button onclick="checkIceBreaker(${options[0]})" class="py-3 bg-white hover:bg-rose-50 text-gray-800 font-bold text-lg rounded-xl border-2 border-gray-200 hover:border-rose-300 transition duration-300 active:scale-95 shadow">${options[0]} Ekor</button>
+                <button onclick="checkIceBreaker(${options[1]})" class="py-3 bg-white hover:bg-emerald-50 text-gray-800 font-bold text-lg rounded-xl border-2 border-gray-200 hover:border-emerald-300 transition duration-300 active:scale-95 shadow">${options[1]} Ekor</button>
+            `;
+        }
+
+        function checkIceBreaker(ans) {
+            const feedback = document.getElementById('icebreaker-feedback');
+            if (ans === state.tebakKilatTotal) {
+                playSound('success');
+                feedback.innerHTML = `<span class='text-emerald-600 pop-effect text-sm'>🎉 Hebat! Betul sekali, ada ${state.tebakKilatTotal} ekor (${state.tebakKilatCats} kucing + ${state.tebakKilatDogs} anjing)!</span>`;
+                // Bagian perpindahan otomatis ke tab selanjutnya (navigateStep) telah dihapus
+                // Agar Hafizah dan Guru bisa berpindah secara manual saat benar-benar siap
+            } else {
+                playSound('error');
+                feedback.innerHTML = "<span class='text-rose-500 text-sm'>Coba hitung lagi perlahan ya Hafizah, pasti bisa!</span>";
+            }
+        }
+
+        // STEP 2: RUMAH ANGKA SANDBOX
+        function generateRandomTarget() {
+            playSound('click');
+            let newTarget = state.strawLevel;
+            while (newTarget === state.strawLevel) {
+                newTarget = Math.floor(Math.random() * (29 - 11 + 1)) + 11;
+            }
+
+            state.strawLevel = newTarget;
+            document.getElementById('target-number').innerText = newTarget;
+            state.currentPuluhan = 0;
+            state.currentSatuan = 0;
+            document.getElementById('straw-success-banner').classList.add('hidden');
+            renderStraws();
+        }
+
+        function adjustStraws(type, delta) {
+            playSound('click');
+            if (type === 'puluhan') {
+                state.currentPuluhan = Math.max(0, state.currentPuluhan + delta);
+            } else {
+                state.currentSatuan = Math.max(0, state.currentSatuan + delta);
+            }
+            renderStraws();
+            checkStrawTarget();
+        }
+
+        function renderStraws() {
+            const puluhanContainer = document.getElementById('puluhan-container');
+            puluhanContainer.innerHTML = '';
+            for (let i = 0; i < state.currentPuluhan; i++) {
+                puluhanContainer.innerHTML += getStrawBundleSVG();
+            }
+            if (state.currentPuluhan === 0) {
+                puluhanContainer.innerHTML = '<span class="text-amber-300 text-xs font-medium">Kosong. Tambah ikat puluhan!</span>';
+            }
+
+            const satuanContainer = document.getElementById('satuan-container');
+            satuanContainer.innerHTML = '';
+            for (let i = 0; i < state.currentSatuan; i++) {
+                satuanContainer.innerHTML += getStrawSingleSVG();
+            }
+            if (state.currentSatuan === 0) {
+                satuanContainer.innerHTML = '<span class="text-indigo-300 text-xs font-medium">Kosong. Tambah satuan!</span>';
+            }
+
+            document.getElementById('current-puluhan-val').innerText = state.currentPuluhan * 10;
+            document.getElementById('current-satuan-val').innerText = state.currentSatuan;
+            document.getElementById('current-total-val').innerText = (state.currentPuluhan * 10) + state.currentSatuan;
+        }
+
+        function checkStrawTarget() {
+            const currentTotal = (state.currentPuluhan * 10) + state.currentSatuan;
+            if (currentTotal === state.strawLevel) {
+                playSound('success');
+                const banner = document.getElementById('straw-success-banner');
+                document.getElementById('success-target-num').innerText = state.strawLevel;
+                banner.classList.remove('hidden');
+                banner.classList.add('pop-effect');
+                setTimeout(() => banner.classList.remove('pop-effect'), 500);
+            }
+        }
+
+        // STEP 3: LOMPAT KATAK SANDBOX
+        function initFrogGame() {
+            const track = document.getElementById('number-line-track');
+            track.innerHTML = '';
+            for (let i = 0; i <= 20; i++) {
+                track.innerHTML += `
+                    <div class="flex flex-col items-center justify-end w-10 relative">
+                        <div id="frog-slot-${i}" class="h-10 flex items-center justify-center w-full transition-all duration-300"></div>
+                        <div id="point-circle-${i}" class="w-7 h-7 rounded-full border-2 border-emerald-500 bg-white text-slate-800 font-extrabold text-xs flex items-center justify-center shadow transition-all duration-300">
+                            ${i}
+                        </div>
+                    </div>
+                `;
+            }
+            generateFrogMission();
+        }
+
+        function generateFrogMission() {
+            document.getElementById('frog-success-banner').classList.add('hidden');
+            document.getElementById('frog-answer-box').innerText = "?";
+            state.frogIsAddition = Math.random() >= 0.5;
+
+            if (state.frogIsAddition) {
+                state.frogStartVal = Math.floor(Math.random() * 10) + 5; 
+                state.frogJumpCount = Math.floor(Math.random() * 5) + 1;  
+                state.frogTargetPos = state.frogStartVal + state.frogJumpCount;
+                
+                document.getElementById('frog-mission-desc').innerText = "Misi: LOMPAT MAJU (TAMBAH)!";
+                document.getElementById('frog-mission-desc').className = "text-blue-400 font-bold text-xs tracking-wide uppercase";
+                document.getElementById('frog-operator').innerText = "+";
+                document.getElementById('frog-operator').className = "text-blue-400";
+            } else {
+                state.frogStartVal = Math.floor(Math.random() * 11) + 10; 
+                state.frogJumpCount = Math.floor(Math.random() * 5) + 1;  
+                state.frogTargetPos = state.frogStartVal - state.frogJumpCount;
+
+                document.getElementById('frog-mission-desc').innerText = "Misi: LOMPAT MUNDUR (KURANG)!";
+                document.getElementById('frog-mission-desc').className = "text-red-400 font-bold text-xs tracking-wide uppercase";
+                document.getElementById('frog-operator').innerText = "-";
+                document.getElementById('frog-operator').className = "text-red-400";
+            }
+
+            state.frogCurrentPos = state.frogStartVal;
+            state.frogUserJumpsMade = 0;
+
+            document.getElementById('frog-val-start').innerText = state.frogStartVal;
+            document.getElementById('frog-val-jump').innerText = state.frogJumpCount;
+            document.getElementById('needed-jumps-count').innerText = state.frogJumpCount;
+            
+            updateFrogControlsState();
+            moveFrogToPosition(state.frogStartVal);
+            centerScrollOnActivePoint(state.frogStartVal);
+        }
+
+        function moveFrogToPosition(pos) {
+            for (let i = 0; i <= 20; i++) {
+                const slot = document.getElementById(`frog-slot-${i}`);
+                if (slot) slot.innerHTML = '';
+                
+                const circle = document.getElementById(`point-circle-${i}`);
+                if (circle) {
+                    circle.className = "w-7 h-7 rounded-full border-2 border-emerald-500 bg-white text-slate-800 font-extrabold text-xs flex items-center justify-center shadow transition-all duration-300";
+                }
+            }
+
+            const activeSlot = document.getElementById(`frog-slot-${pos}`);
+            if (activeSlot) {
+                activeSlot.innerHTML = getFrogSVG();
+                const avatar = document.getElementById('frog-avatar');
+                avatar.classList.add('frog-jumping');
+                setTimeout(() => avatar.classList.remove('frog-jumping'), 400);
+            }
+
+            const activeCircle = document.getElementById(`point-circle-${pos}`);
+            if (activeCircle) {
+                activeCircle.className = "w-9 h-9 rounded-full border-4 border-emerald-400 bg-yellow-300 text-emerald-900 font-black text-xs flex items-center justify-center shadow-md pop-effect";
+            }
+
+            document.getElementById('current-frog-pos').innerText = pos;
+        }
+
+        function triggerFrogJumpManual(direction) {
+            const nextPos = state.frogCurrentPos + direction;
+            if (nextPos < 0 || nextPos > 20) {
+                playSound('error');
+                return;
+            }
+
+            playSound('jump');
+            state.frogCurrentPos = nextPos;
+            state.frogUserJumpsMade++;
+
+            moveFrogToPosition(state.frogCurrentPos);
+            centerScrollOnActivePoint(state.frogCurrentPos);
+            updateFrogControlsState();
+            checkFrogMissionCompletion();
+        }
+
+        function updateFrogControlsState() {
+            const btnBack = document.getElementById('btn-frog-backward');
+            const btnForw = document.getElementById('btn-frog-forward');
+
+            if (state.frogIsAddition) {
+                btnBack.disabled = true;
+                btnForw.disabled = (state.frogCurrentPos >= 20);
+            } else {
+                btnForw.disabled = true;
+                btnBack.disabled = (state.frogCurrentPos <= 0);
+            }
+        }
+
+        function centerScrollOnActivePoint(pos) {
+            const container = document.getElementById('number-line-scroll-container');
+            const targetEl = document.getElementById(`point-circle-${pos}`);
+            if (container && targetEl) {
+                const targetOffset = targetEl.offsetLeft;
+                const containerHalfWidth = container.clientWidth / 2;
+                container.scrollTo({
+                    left: targetOffset - containerHalfWidth + 20,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function checkFrogMissionCompletion() {
+            if (state.frogCurrentPos === state.frogTargetPos) {
+                playSound('success');
+                document.getElementById('frog-answer-box').innerText = state.frogTargetPos;
+                document.getElementById('frog-success-val').innerText = state.frogTargetPos;
+                
+                const banner = document.getElementById('frog-success-banner');
+                banner.classList.remove('hidden');
+                banner.classList.add('pop-effect');
+                
+                document.getElementById('btn-frog-backward').disabled = true;
+                document.getElementById('btn-frog-forward').disabled = true;
+            }
+        }
+
+        // STEP 4: MEGA KUIS 30 SOAL INTERAKTIF
+        const megaQuizQuestions = [
+            // Sub-group 1: Rumah Angka / Sedotan (1-10)
+            { type: 'straws', puluhan: 1, satuan: 3, question: "Berapakah jumlah sedotan ini?", options: ["13", "31", "10", "3"], correct: 0 },
+            { type: 'straws', puluhan: 1, satuan: 7, question: "Berapakah jumlah sedotan di bawah ini?", options: ["71", "17", "10", "8"], correct: 1 },
+            { type: 'straws', puluhan: 2, satuan: 1, question: "Coba hitung berapa jumlah semua sedotan ini!", options: ["12", "20", "21", "2"], correct: 2 },
+            { type: 'straws', puluhan: 1, satuan: 9, question: "Hitung dengan teliti jumlah puluhan dan satuan berikut!", options: ["19", "91", "20", "18"], correct: 0 },
+            { type: 'straws', puluhan: 2, satuan: 5, question: "Hafizah menemukan sedotan sebanyak:", options: ["52", "25", "20", "15"], correct: 1 },
+            { type: 'straws', puluhan: 1, satuan: 1, question: "Berapakah nilai tempat dari sedotan ini?", options: ["11", "21", "10", "2"], correct: 0 },
+            { type: 'straws', puluhan: 2, satuan: 8, question: "Ada berapa stik/sedotan di bawah ini?", options: ["82", "20", "28", "18"], correct: 2 },
+            { type: 'straws', puluhan: 1, satuan: 6, question: "Berapakah jumlah sedotan gabungan ini?", options: ["16", "61", "10", "6"], correct: 0 },
+            { type: 'straws', puluhan: 2, satuan: 0, question: "Jika ada 2 ikat puluhan saja dan 0 satuan, jumlahnya...", options: ["20", "2", "22", "10"], correct: 0 },
+            { type: 'straws', puluhan: 2, satuan: 9, question: "Berapa total sedotan pada gambar rumah angka berikut?", options: ["92", "29", "19", "30"], correct: 1 },
+
+            // Sub-group 2: Penjumlahan / Maju (11-20)
+            { type: 'math', valStart: 12, valJump: 4, op: '+', question: "Katak di angka 12 melompat maju (+) sebanyak 4 langkah. Di manakah Katak mendarat?", options: ["14", "15", "16", "17"], correct: 2 },
+            { type: 'math', valStart: 15, valJump: 3, op: '+', question: "Bantu Katak menghitung penjumlahan: 15 + 3 = ...", options: ["17", "18", "19", "20"], correct: 1 },
+            { type: 'math', valStart: 10, valJump: 9, op: '+', question: "Berapakah hasil dari penjumlahan cepat: 10 + 9?", options: ["18", "19", "20", "10"], correct: 1 },
+            { type: 'math', valStart: 11, valJump: 7, op: '+', question: "Katak di angka 11 melompat maju (+) sebanyak 7 langkah. Berapa angka tujuannya?", options: ["16", "17", "18", "19"], correct: 2 },
+            { type: 'math', valStart: 13, valJump: 5, op: '+', question: "Katak cantik melompat maju: 13 + 5 = ...", options: ["15", "17", "18", "20"], correct: 2 },
+            { type: 'math', valStart: 20, valJump: 6, op: '+', question: "Tantangan angka 20-an! Berapakah hasil dari: 20 + 6?", options: ["24", "25", "26", "27"], correct: 2 },
+            { type: 'math', valStart: 14, valJump: 4, op: '+', question: "Katak melompat dari angka 14 maju sejauh 4 langkah. Di angka berapa Katak berada?", options: ["16", "17", "18", "19"], correct: 2 },
+            { type: 'math', valStart: 11, valJump: 5, op: '+', question: "Hasil penjumlahan dari 11 + 5 adalah...", options: ["15", "16", "17", "14"], correct: 1 },
+            { type: 'math', valStart: 16, valJump: 3, op: '+', question: "Katak berada di angka 16, melompat maju 3 langkah:", options: ["18", "19", "20", "17"], correct: 1 },
+            { type: 'math', valStart: 12, valJump: 8, op: '+', question: "Berapakah hasil penambahan dari: 12 + 8?", options: ["18", "19", "20", "21"], correct: 2 },
+
+            // Sub-group 3: Pengurangan / Mundur (21-30)
+            { type: 'math', valStart: 15, valJump: 3, op: '-', question: "Katak di angka 15 melompat mundur (-) sebanyak 3 langkah. Di manakah Katak mendarat?", options: ["11", "12", "13", "14"], correct: 1 },
+            { type: 'math', valStart: 18, valJump: 5, op: '-', question: "Bantu Katak menghitung pengurangan: 18 - 5 = ...", options: ["12", "13", "14", "15"], correct: 1 },
+            { type: 'math', valStart: 20, valJump: 4, op: '-', question: "Berapakah hasil dari pengurangan: 20 - 4?", options: ["15", "16", "17", "18"], correct: 1 },
+            { type: 'math', valStart: 13, valJump: 3, op: '-', question: "Katak di angka 13 melompat mundur (-) sebanyak 3 langkah. Sampai di mana?", options: ["9", "10", "11", "12"], correct: 1 },
+            { type: 'math', valStart: 19, valJump: 6, op: '-', question: "Katak cantik melompat mundur dari dahan: 19 - 6 = ...", options: ["12", "13", "14", "15"], correct: 1 },
+            { type: 'math', valStart: 17, valJump: 4, op: '-', question: "Berapakah hasil pengurangan dari: 17 - 4?", options: ["11", "12", "13", "14"], correct: 2 },
+            { type: 'math', valStart: 14, valJump: 5, op: '-', question: "Katak melompat mundur dari angka 14 sebanyak 5 langkah. Di manakah dia?", options: ["8", "9", "10", "11"], correct: 1 },
+            { type: 'math', valStart: 16, valJump: 6, op: '-', question: "Hasil pengurangan dari 16 - 6 adalah...", options: ["8", "9", "10", "11"], correct: 2 },
+            { type: 'math', valStart: 12, valJump: 2, op: '-', question: "Katak berada di angka 12, melompat mundur 2 langkah:", options: ["9", "10", "11", "12"], correct: 1 },
+            { type: 'math', valStart: 20, valJump: 10, op: '-', question: "Misi terakhir! Berapakah hasil pengurangan besar: 20 - 10?", options: ["5", "10", "15", "20"], correct: 1 }
+        ];
+
+        function initMegaQuiz() {
+            renderQuizNavigator();
+            loadQuizQuestion(state.currentQuizIndex);
+        }
+
+        function renderQuizNavigator() {
+            const navContainer = document.getElementById('quiz-grid-navigator');
+            navContainer.innerHTML = '';
+            
+            for (let i = 0; i < 30; i++) {
+                let statusColor = "bg-amber-100 text-amber-800 border-amber-300"; // default: unanswered
+                if (state.quizStates[i] === true) {
+                    statusColor = "bg-emerald-500 text-white border-emerald-600";
+                } else if (state.quizStates[i] === false) {
+                    statusColor = "bg-rose-400 text-white border-rose-500";
+                }
+
+                // Add active border for the selected item
+                let activeBorder = "border";
+                if (i === state.currentQuizIndex) {
+                    activeBorder = "border-4 border-indigo-600 scale-110 z-10 font-black";
+                }
+
+                navContainer.innerHTML += `
+                    <button onclick="jumpToQuiz(${i})" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs transition duration-200 active:scale-90 ${statusColor} ${activeBorder}">
+                        ${i + 1}
+                    </button>
+                `;
+            }
+        }
+
+        function jumpToQuiz(index) {
+            playSound('click');
+            state.currentQuizIndex = index;
+            renderQuizNavigator();
+            loadQuizQuestion(index);
+        }
+
+        function loadQuizQuestion(index) {
+            const q = megaQuizQuestions[index];
+            document.getElementById('current-quiz-num').innerText = index + 1;
+            document.getElementById('quiz-question-text').innerText = q.question;
+            document.getElementById('quiz-instant-feedback').innerHTML = '';
+
+            // Render Dynamic Visualizer Area
+            const visualizer = document.getElementById('quiz-dynamic-visualizer');
+            visualizer.innerHTML = '';
+
+            if (q.type === 'straws') {
+                // Render custom SVG straw representation
+                let htmlContent = `<div class="flex gap-4 items-center bg-white p-2.5 rounded-xl border border-dashed border-gray-200">`;
+                
+                // Puluhan side
+                htmlContent += `<div class="flex flex-col items-center">
+                    <span class="text-[9px] font-black text-amber-700 uppercase">Puluhan</span>
+                    <div class="flex gap-1">`;
+                for (let p = 0; p < q.puluhan; p++) {
+                    htmlContent += getStrawBundleSVG();
+                }
+                htmlContent += `</div></div>`;
+
+                // Plus separator
+                htmlContent += `<span class="text-xl font-bold text-slate-300">+</span>`;
+
+                // Satuan side
+                htmlContent += `<div class="flex flex-col items-center">
+                    <span class="text-[9px] font-black text-indigo-700 uppercase">Satuan</span>
+                    <div class="flex gap-0.5">`;
+                for (let s = 0; s < q.satuan; s++) {
+                    htmlContent += getStrawSingleSVG();
+                }
+                if (q.satuan === 0) {
+                    htmlContent += `<span class="text-slate-300 font-bold text-xs">-</span>`;
+                }
+                htmlContent += `</div></div>`;
+
+                htmlContent += `</div>`;
+                visualizer.innerHTML = htmlContent;
+            } else if (q.type === 'math') {
+                // Render miniature number line representation
+                let opSign = q.op === '+' ? '➡️' : '⬅️';
+                let opColor = q.op === '+' ? 'text-blue-600' : 'text-red-500';
+                
+                let lineHTML = `
+                    <div class="flex flex-col items-center gap-1.5 w-full">
+                        <div class="text-[11px] font-bold text-slate-600">
+                            Mulai di <span class="bg-yellow-200 text-yellow-800 px-1.5 py-0.5 rounded-md font-black">${q.valStart}</span>, lalu Melompat ${opSign} sebanyak <span class="font-black ${opColor}">${q.valJump} langkah</span>
+                        </div>
+                        <div class="flex items-center gap-1 w-full justify-center overflow-x-auto py-2">
+                `;
+                
+                // Show a mini numeric track
+                let rangeStart = Math.max(0, q.valStart - 4);
+                let rangeEnd = Math.min(30, q.valStart + q.valJump + 4);
+                if (q.op === '-') {
+                    rangeStart = Math.max(0, q.valStart - q.valJump - 4);
+                    rangeEnd = Math.min(30, q.valStart + 4);
+                }
+
+                for (let n = rangeStart; n <= rangeEnd; n++) {
+                    let circleBg = "bg-white text-slate-800 border-gray-300";
+                    let innerContent = n;
+                    if (n === q.valStart) {
+                        circleBg = "bg-yellow-300 text-amber-950 border-yellow-500 font-extrabold";
+                        innerContent = "🐸";
+                    }
+                    lineHTML += `
+                        <div class="flex flex-col items-center min-w-[28px]">
+                            <div class="w-6 h-6 rounded-full border text-[10px] flex items-center justify-center font-bold ${circleBg}">
+                                ${innerContent}
+                            </div>
+                            <span class="text-[8px] text-gray-400 mt-0.5 font-bold">${n}</span>
+                        </div>
+                    `;
+                }
+                lineHTML += `</div></div>`;
+                visualizer.innerHTML = lineHTML;
+            }
+
+            // Fill multiple choices
+            for (let c = 0; c < 4; c++) {
+                const choiceBtn = document.getElementById(`quiz-choice-${c}`);
+                const choiceText = document.getElementById(`quiz-text-${c}`);
+                
+                choiceText.innerText = q.options[c];
+
+                // Reset choice styling
+                choiceBtn.className = "py-3 px-2 bg-white hover:bg-indigo-50 border-2 border-gray-200 hover:border-indigo-400 font-bold text-sm rounded-xl transition shadow-sm active:scale-95 text-slate-800 text-left flex items-center gap-2";
+                
+                // If already answered, highlight selected/correct
+                if (state.quizStates[index] !== null) {
+                    if (c === q.correct) {
+                        choiceBtn.classList.add("border-emerald-500", "bg-emerald-50");
+                    } else if (state.quizAnswers[index] === c) {
+                        choiceBtn.classList.add("border-rose-400", "bg-rose-50");
+                    }
+                }
+            }
+        }
+
+        function selectQuizOption(choiceIndex) {
+            const index = state.currentQuizIndex;
+            
+            // Allow re-answering or lock-in? Let's allow answering once for score, but can change.
+            // Let's make it a lock-in mode to teach precision.
+            if (state.quizStates[index] !== null) {
+                return; // already answered
+            }
+
+            const q = megaQuizQuestions[index];
+            state.quizAnswers[index] = choiceIndex;
+
+            const feedback = document.getElementById('quiz-instant-feedback');
+
+            if (choiceIndex === q.correct) {
+                playSound('success');
+                state.quizStates[index] = true;
+                state.quizCorrectCount++;
+                feedback.innerHTML = "<span class='text-emerald-600 pop-effect'>🎉 Betul sekali! Hebat Hafizah!</span>";
+            } else {
+                playSound('error');
+                state.quizStates[index] = false;
+                feedback.innerHTML = `<span class='text-rose-500'>Hampir tepat! Jawaban yang benar adalah: ${q.options[q.correct]}</span>`;
+            }
+
+            // Update UI Score & Navigators
+            document.getElementById('quiz-correct-count').innerText = state.quizCorrectCount;
+            renderQuizNavigator();
+            loadQuizQuestion(index);
+
+            // Auto-advance with delay
+            setTimeout(() => {
+                if (index < 29) {
+                    jumpToQuiz(index + 1);
+                } else {
+                    // Quiz finished! Show summary
+                    document.getElementById('quiz-finish-summary').classList.remove('hidden');
+                    document.getElementById('final-correct-score').innerText = `${state.quizCorrectCount} dari 30`;
+                }
+            }, 1800);
+        }
+
+        // STEP 5: REFLEKSI & LENCANA
+        function revealRefleksi(isCorrect) {
+            const feedback = document.getElementById('refleksi-feedback');
+            if (isCorrect) {
+                playSound('success');
+                feedback.innerHTML = "<span class='text-emerald-600 pop-effect text-xs'>🎉 Betul sekali! 2 ikat puluhan (20) dan 5 satuan! Hebat Hafizah!</span>";
+            } else {
+                playSound('error');
+                feedback.innerHTML = "<span class='text-rose-500 text-xs'>Hampir tepat! Ingat, puluhan ditaruh di depan ya. Coba lagi!</span>";
+            }
+        }
+
+        // NAVIGATION LOGIC
+        function navigateStep(direction) {
+            const nextStep = state.currentStep + direction;
+            if (nextStep >= 1 && nextStep <= 5) {
+                changeStep(nextStep);
+            }
+        }
+
+        window.onload = function() {
+            generateRandomTebakKilat(true); // Silent initialize on load
+            changeStep(1);
+        };
+    </script>
+</body>
+</html>
